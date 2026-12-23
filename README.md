@@ -5,6 +5,7 @@ A Bolna voice agent for a motor claim line. It verifies the policy holder, then 
 **Student project for Mesa School. Mock data. Not affiliated with Acko.**
 
 - Call page: https://varunagarwal-hub.github.io/acko-motor-claim-voice-agent/
+- Demo call recording: https://acko-motor-claim-voice-agent.vercel.app/recording/
 - Pitch deck: https://varunagarwal-hub.github.io/acko-motor-claim-voice-agent/deck/
 - One-pager folder (prompt, tool JSON, test log): [one-pager/](one-pager/)
 - Eval set: [evals/test-cases.csv](evals/test-cases.csv)
