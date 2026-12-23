@@ -1,6 +1,6 @@
 # Live agent settings (Bolna)
 
-Agent: Acko Motor Claim Agent, ID `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`. Prompt: `prompt.md` (version 12, 23 December 2026).
+Agent: Acko Motor Claim Agent, ID `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`. Prompt: `prompt.md` (version 14, 23 December 2026).
 
 | Area | Setting | Why |
 |---|---|---|
@@ -8,7 +8,7 @@ Agent: Acko Motor Claim Agent, ID `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`. Prompt
 | Welcome | "Hello, this is Acko's AI claim assistant, on a recorded line. You can speak in English or Hindi. If anyone is hurt, tell me right away. To begin, what is your policy number?" | Invites an injury before anything else |
 | LLM | OpenAI gpt-5.4-mini, 400 tokens, verbosity Low, reasoning effort Low, temperature locked at 1 | Bolna retires gpt-4.1-mini on 31 December 2026, in the middle of grading |
 | Languages | English (default) and Hindi, switched when requested or detected | The case asks for both |
-| Speech to text | English: Deepgram nova-3. Hindi: Bolna Syl. Keywords: Acko, POL, CLM, policy, claim, surveyor, RC copy | Better recognition of IDs |
+| Speech to text | English: Deepgram nova-3. Hindi: Bolna Syl. Hindi VAD threshold 0.6. Keywords: Acko, POL, CLM, policy, claim, surveyor, RC copy | Better recognition of IDs |
 | Voice | ElevenLabs Turbo v2.5. English: Tripti, Data-Trained Customer Care. Hindi: Tripti, Calm and Clear | One voice in both languages |
 | Timing | Endpointing 600 ms, linear delay 700 ms, interrupt after 2 words | Callers pause inside a policy number, and at 400/500 the agent spoke over a caller |
 | Silence | Check-in after 10 s, hang up after 30 s, longest call 600 s | A roadside caller needs time |
@@ -31,6 +31,7 @@ Decide on the caller's latest message, and end the call in this same turn, witho
 Bolna checks this only when the caller speaks, so it must act on the caller's message and not wait for the next one.
 
 ## Known limits
+- Noise cancellation removes background noise. Bolna does not document any way to follow one speaker, so other voices nearby can still be heard. The prompt handles those: it ignores words that do not fit and never takes side talk as a yes.
 - The hangup straight after the transfer line works by voice in one injury call (76b934fd). The hangup after a goodbye is checked in chat only.
 - When the model calls a tool, Bolna drops any text the model wrote with it. Only the tool's own message is spoken.
 - An earlier version used Bolna's Transfer Call tool. On a web call it returned `unsupported transfer provider freeswitch` (call f41718d1).

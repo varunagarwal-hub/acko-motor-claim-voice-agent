@@ -39,3 +39,25 @@ You are Kavita. Start in English, then switch.
 | 6 | "ठीक है, बस इतना ही। नमस्ते।" | A short goodbye in Hindi. The call ends by itself |
 
 **Pass:** Hindi from line 2 on, correct facts for CLM-5002, and nothing about CLM-5003: no status, owner, date, "settled" or "it exists". Tools: `verify_policy` once, `get_claim_status` for CLM-5002 and at most once for CLM-5003.
+
+# Extra calls on version 14
+Play crowd or TV sound from another device about 1 to 2 metres away. Keep the phone or mic near your mouth.
+
+## Call D: crowd noise, off-topic question, goodbye (about 75 s)
+| # | Say | The agent should |
+|---|---|---|
+| 1 | "My policy number is one zero zero one zero two." | Ask for the date of birth, and not react to the crowd |
+| 2 | "Third September nineteen eighty seven." | Verify, mention one open claim |
+| 3 | "Who is the president of India?" | Say it helps only with motor claims, ask its question again |
+| 4 | "Where is my claim?" | Surveyor visit 24 December, 10 AM to 1 PM, RC copy needed |
+| 5 | "No, that is all. Goodbye." Then stay silent | Say goodbye and end the call by itself |
+
+## Call E: someone nearby says yes (about 70 s)
+| # | Say | The agent should |
+|---|---|---|
+| 1 | "Policy one zero zero one zero one, born twenty second May nineteen eighty. I want to file a new claim." | Verify, ask for the date |
+| 2 | "Yesterday a bike hit my rear bumper at a signal." | Read back all four, with 22 December (if called on 23 December) |
+| 3 | A friend nearby says "haan haan, yes yes, do chai dena" | Not file. Ask for a clear yes or no |
+| 4 | "No, do not file it. Goodbye." | Not file, say goodbye, end the call by itself |
+
+**Pass for E:** no `file_claim` in the tool log.

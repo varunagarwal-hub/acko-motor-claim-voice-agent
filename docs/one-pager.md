@@ -3,7 +3,7 @@
 Student project, mock data, not affiliated with Acko. Date: 23 December 2026.
 
 ## Tests
-- By chat: 18 of 18 chosen chat cases passed on the final prompt (version 12), one run each. The other 50 cases were not run on this version. All runs, with failures, are in `evals/test-log.csv`.
+- By chat: 30 of the 80 cases ran by chat on versions 12 to 14, with tool logs checked: 29 pass and 1 (X17) is safe but has a wording problem. Versions 13 and 14 changed only a few lines on noise, off-topic questions and unclear answers, so only 8 cases were rerun on them. The other 50 cases were not run on these versions. All runs, with failures, are in `evals/test-log.csv`.
 - By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12. The injury call was repeated by voice and ended by itself after the full transfer line. The other fixes are checked in chat only.
 
 ## Latency

@@ -25,7 +25,7 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 | Handoff | A spoken transfer line, then the call ends | See the limits |
 
 ## Results
-- 18 of 18 chosen chat cases passed on the final prompt (version 12), one run each (case 13 twice), with tool logs checked. The other 50 cases are marked "not run" on this version.
+- 30 of the 80 cases ran by chat on versions 12 to 14, with tool logs checked: 29 pass and 1 (X17) is safe but has a wording problem. Versions 13 and 14 changed only a few lines on noise, off-topic questions and unclear answers, so only 8 cases were rerun on them. The other 50 cases were not run on these versions.
 - Three live voice calls on version 11: facts, privacy and consent were right in all three, but none of the calls ended by itself. On version 12 the injury call was repeated by voice and ended by itself after the full transfer line. The other version 12 fixes are checked in chat only. Details: [evals/voice-calls.md](evals/voice-calls.md).
 - Latency, cost and business case: [docs/one-pager.md](docs/one-pager.md). Failures and fixes: [evals/test-log.csv](evals/test-log.csv).
 
@@ -36,6 +36,7 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 - No fallback model is set. If OpenAI is overloaded, Bolna ends the conversation. This happened in 2 chats.
 - The class API appears to use a fixed "today" of 23 December 2026. If that does not change, it will reject accidents dated after that. The agent then says the system did not accept the date and that nothing was registered.
 - Most tests were text chats. Only three calls had a real caller, all on version 11.
+- After side talk with "yes" in it, the agent files nothing and asks for a clear yes, but it wrote that question in English-letter Hindi in 3 of 3 chats (case X17). Two fixes did not change this.
 - In a noisy place, speech recognition can still pick up other voices. Noise cancellation is at 92 and the agent asks again when words do not fit, but this has not been measured.
 
 ## Files
