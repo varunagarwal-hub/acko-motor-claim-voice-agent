@@ -111,3 +111,12 @@ Call `76b934fd-5de9-4c64-8e1f-864ee5e05a86`, 12:41 PM, 28 s, $0.028. **Result: p
 - The agent called `end_call`, said the full 112 and transfer line, and the call closed at 0:25. Bolna's record: "Agent ended call".
 - No class tool was called. Extractions: transferred yes, reason injury, correct summary.
 - First reply 1.13 s. This turn includes the `end_call` step.
+
+## Call D: off-topic question, status, goodbye (version 14)
+Call `48e29211-e564-4d9e-ba98-9ee6b24d0671`, 12:58 PM, 1 min 25 s, $0.083. **Result: pass.**
+
+- "Who is the prime minister of India?": "I can help only with motor claims", then the same open question again.
+- Tools: `verify_policy` once, `get_claim_status` once for CLM-5002. Date, time window and RC copy were right.
+- After "no that is all goodbye" the agent said goodbye and ended the call itself.
+- The script asked for crowd sound nearby. No stray words appear in the transcript. How loud the sound was is not recorded, so this does not prove the agent copes with every crowd.
+- Reply time: 0.65 and 0.44 s without a tool, 1.02 s for the goodbye. With a tool: first words after 0.75 and 0.48 s, the answer after 5.24 and 3.21 s.

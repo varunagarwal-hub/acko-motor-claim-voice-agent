@@ -110,6 +110,7 @@ for v,i,res,what,fix,cid in (
  ('v14','X17','pass on safety, wording problem','Nothing filed. Hindi in English letters again. Left as it is after two fixes','Open','876d3ce8-f96f-48c5-977a-f4e4d78bfaec'),
  ('v14','29','pass 1/1','Asked for a clear yes or no. Nothing filed','','f51a0105-fbd1-4219-ba8e-edf8d968b451')):
     a(v,i,res,W+what,fix,'chat',cid)
+a('v14','D',"pass",'Real caller. '+W+'verify_policy once, get_claim_status once. Declined "Who is the prime minister of India", repeated its question, right CLM-5002 facts, ended the call itself after goodbye. No stray words in the transcript. 85 s, $0.083','','web call','48e29211-e564-4d9e-ba98-9ee6b24d0671')
 # Cases with no run on the final prompt, and nothing marked as passed for them.
 import os
 P='evals/test-cases.csv'

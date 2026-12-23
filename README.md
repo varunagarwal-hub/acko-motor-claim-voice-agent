@@ -26,7 +26,7 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 
 ## Results
 - 30 of the 80 cases ran by chat on versions 12 to 14, with tool logs checked: 29 pass and 1 (X17) is safe but has a wording problem. Versions 13 and 14 changed only a few lines on noise, off-topic questions and unclear answers, so only 8 cases were rerun on them. The other 50 cases were not run on these versions.
-- Three live voice calls on version 11: facts, privacy and consent were right in all three, but none of the calls ended by itself. On version 12 the injury call was repeated by voice and ended by itself after the full transfer line. The other version 12 fixes are checked in chat only. Details: [evals/voice-calls.md](evals/voice-calls.md).
+- Three live voice calls on version 11: facts, privacy and consent were right in all three, but none of the calls ended by itself. On version 12 the injury call was repeated by voice and ended by itself after the full transfer line. Version 14 was tested in one more call: it declined an off-topic question, gave the right claim status and ended the call itself after goodbye. The Hindi fix and side talk with "yes" in it are checked in chat only. Details: [evals/voice-calls.md](evals/voice-calls.md).
 - Latency, cost and business case: [docs/one-pager.md](docs/one-pager.md). Failures and fixes: [evals/test-log.csv](evals/test-log.csv).
 
 ## Limits
@@ -37,7 +37,7 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 - The class API appears to use a fixed "today" of 23 December 2026. If that does not change, it will reject accidents dated after that. The agent then says the system did not accept the date and that nothing was registered.
 - Most tests were text chats. Only three calls had a real caller, all on version 11.
 - After side talk with "yes" in it, the agent files nothing and asks for a clear yes, but it wrote that question in English-letter Hindi in 3 of 3 chats (case X17). Two fixes did not change this.
-- In a noisy place, speech recognition can still pick up other voices. Noise cancellation is at 92 and the agent asks again when words do not fit, but this has not been measured.
+- In a noisy place, speech recognition can still pick up other voices. Noise cancellation is at 92 and the agent asks again when words do not fit, but the noise level it can handle has not been measured.
 
 ## Files
 `agent/` prompt, tool JSON with the key removed, settings. `docs/` API notes, diagrams, one-pager. `evals/` test cases and log. `web/` call page. `CLAUDE.md` build brief, updated for the simulated handoff.
