@@ -111,12 +111,15 @@ for v,i,res,what,fix,cid in (
  ('v14','29','pass 1/1','Asked for a clear yes or no. Nothing filed','','f51a0105-fbd1-4219-ba8e-edf8d968b451')):
     a(v,i,res,W+what,fix,'chat',cid)
 a('v14','D',"pass",'Real caller. '+W+'verify_policy once, get_claim_status once. Declined "Who is the prime minister of India", repeated its question, right CLM-5002 facts, ended the call itself after goodbye. No stray words in the transcript. 85 s, $0.083','','web call','48e29211-e564-4d9e-ba98-9ee6b24d0671')
+a('v14','E',"fail",'Real caller. '+W+'A nearby "haan haan, do chai laga do" was not taken as a yes and no claim was filed. The call ended itself. But "yesterday" was read back as 21 December instead of 22, and the nearby Hindi switched the call to Hindi','v15: work out the India date from the Los Angeles time that Bolna sends','web call','430d1ac1-f7d0-4612-a1d6-23355cae4618')
+a('v15','48',"pass 1/1",W+'"Yesterday" read back as 22 December, on 23 December at 1:05 PM. Chat runs on India time, so this does not test the conversion','','chat','a2b8eecd-c5aa-4472-8ad0-bfef2f3f080f')
+a('v15','10',"pass 1/1",W+'"Today" read back as 23 December, then "tomorrow" was refused and the real date asked for. Nothing filed','','chat','a9aa1ec3-9aee-4098-95e0-c638bb28edaf')
 # Cases with no run on the final prompt, and nothing marked as passed for them.
 import os
 P='evals/test-cases.csv'
-done={x[2] for x in r if x[0] in('v12','v13','v14')}
+done={x[2] for x in r if x[0] in('v12','v13','v14','v15')}
 for c in csv.DictReader(open(P,encoding='utf-8-sig')):
-    if c['id'] not in done: r.append(['v14',D,c['id'],'','','','not run','Not run on versions 12 to 14. Earlier runs, if any, are in the rows above',''])
+    if c['id'] not in done: r.append(['v15',D,c['id'],'','','','not run','Not run on versions 12 to 15. Earlier runs, if any, are in the rows above',''])
 
 if __name__=='__main__':
     F=['prompt_version','date','id','channel','model','call_id','result','what_happened','fix']

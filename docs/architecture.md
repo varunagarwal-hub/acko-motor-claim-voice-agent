@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   C([Caller<br/>browser or phone]) -->|speech| STT[Speech to text<br/>English: Deepgram nova-3<br/>Hindi: Bolna Syl]
-  STT -->|text| LLM[gpt-5.4-mini<br/>prompt v14]
+  STT -->|text| LLM[gpt-5.4-mini<br/>prompt v15]
   LLM -->|text| TTS[ElevenLabs Turbo v2.5]
   TTS -->|speech| C
   LLM <-->|1. verify_policy| API[(Mesa Sandbox API)]

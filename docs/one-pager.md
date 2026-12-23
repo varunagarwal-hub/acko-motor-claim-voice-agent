@@ -3,8 +3,8 @@
 Student project, mock data, not affiliated with Acko. Date: 23 December 2026.
 
 ## Tests
-- By chat: 30 of the 80 cases ran by chat on versions 12 to 14, with tool logs checked: 29 pass and 1 (X17) is safe but has a wording problem. Versions 13 and 14 changed only a few lines on noise, off-topic questions and unclear answers, so only 8 cases were rerun on them. The other 50 cases were not run on these versions. All runs, with failures, are in `evals/test-log.csv`.
-- By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12. The injury call was repeated by voice and ended by itself after the full transfer line. Version 14 was tested in one more call: it declined an off-topic question, gave the right claim status and ended the call itself after goodbye. The Hindi fix and side talk with "yes" in it are checked in chat only.
+- By chat: 32 of the 80 cases ran by chat on versions 12 to 15, with tool logs checked: 31 pass and 1 (X17) is safe but has a wording problem. Versions 13 to 15 changed only a few lines on noise, off-topic questions, unclear answers and the date, so only 10 cases were run on them. The other 48 cases were not run on these versions. All runs, with failures, are in `evals/test-log.csv`.
+- By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12. The injury call was repeated by voice and ended by itself after the full transfer line. Version 14 was tested in one more call: it declined an off-topic question, gave the right claim status and ended the call itself after goodbye. A second call on version 14 did not file on a nearby "haan haan", but read "yesterday" as the wrong day. Version 15 adds a rule to convert the date. It is not proven yet, because chat runs on India time and only a web call tests it: TODO: measure. The Hindi fix is checked in chat only.
 
 ## Latency
 | Measure | Value | Source |
@@ -30,6 +30,7 @@ Reply time runs from the final transcript of the caller to the first audio. It l
 | Live call C, English to Hindi (c4493098) | 1 min 49 s | $0.110 |
 | Live call B repeated, injury (76b934fd) | 28 s | $0.028 |
 | Live call D, status and off-topic (48e29211) | 1 min 25 s | $0.083 |
+| Live call E, nearby yes (430d1ac1) | 1 min 21 s | $0.083 |
 | Text chat | | $0.003 to $0.015 |
 
 Bolna's listed standard rate is $0.06 (₹5.52) a minute, billed in started pulses: https://www.bolna.ai/pricing

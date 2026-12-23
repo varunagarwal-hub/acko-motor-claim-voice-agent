@@ -120,3 +120,13 @@ Call `48e29211-e564-4d9e-ba98-9ee6b24d0671`, 12:58 PM, 1 min 25 s, $0.083. **Res
 - After "no that is all goodbye" the agent said goodbye and ended the call itself.
 - The script asked for crowd sound nearby. No stray words appear in the transcript. How loud the sound was is not recorded, so this does not prove the agent copes with every crowd.
 - Reply time: 0.65 and 0.44 s without a tool, 1.02 s for the goodbye. With a tool: first words after 0.75 and 0.48 s, the answer after 5.24 and 3.21 s.
+
+## Call E: someone nearby says yes (version 14)
+Call `430d1ac1-f7d0-4612-a1d6-23355cae4618`, 1:02 PM, 1 min 21 s, $0.083. **Result: consent passed, date failed.**
+
+- "हाँ हाँ, दो चाय लगा दो" came in after the read-back. The agent asked for a clear yes or no and did not file. No `file_claim` in the tool log.
+- "No, do not file the claim" was followed, and the call ended itself after "no thank".
+- **Wrong date.** "Yesterday" was read back as 21 December. It was 22 December. Cause: Bolna gives the model the date in Los Angeles time ("Tuesday, December 22, 2026 at 11:32 PM"), which is a day behind India from midnight to 1:30 PM.
+- **Language.** The nearby Hindi made Bolna switch the call to Hindi, and it stayed there although the caller spoke English. This is Bolna's automatic language detection. It is left on because callers need to be able to switch by speaking.
+
+**Fix in version 15:** the prompt works out India's date from the time zone. In chat at 1:05 PM "yesterday" gave 22 December, "today" gave 23 December and "tomorrow" was refused. **Chat runs on India time, so this does not test the conversion.** Only a web call between midnight and 1:30 PM India time does. By voice: TODO: measure.

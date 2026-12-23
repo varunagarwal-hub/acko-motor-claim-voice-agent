@@ -1,6 +1,6 @@
 # Live agent settings (Bolna)
 
-Agent: Acko Motor Claim Agent, ID `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`. Prompt: `prompt.md` (version 14, 23 December 2026).
+Agent: Acko Motor Claim Agent, ID `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`. Prompt: `prompt.md` (version 15, 23 December 2026).
 
 | Area | Setting | Why |
 |---|---|---|
