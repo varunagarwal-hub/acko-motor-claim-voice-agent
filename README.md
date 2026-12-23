@@ -4,7 +4,7 @@ A Bolna voice agent for a motor claim line. It verifies the policy holder, then 
 
 **Student project for Mesa School. Mock data. Not affiliated with Acko.**
 
-- Call page: TODO: add the link after publishing
+- Call page: https://varunagarwal-hub.github.io/acko-motor-claim-voice-agent/
 - Bolna agent ID: `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`
 
 ## What it must never do
