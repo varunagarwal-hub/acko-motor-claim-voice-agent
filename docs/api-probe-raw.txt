@@ -1,0 +1,81 @@
+## health
+{"ok":true,"service":"mesa-voice-sandbox","version":"2.0.0","time":"2026-12-23T10:36:20+05:30","packs_open":["clinic","insurance","airline","telecom","bank","d2c"],"sandbox_today":{"clinic":"2026-12-16","exam":"2026-12-23"},"message":"The sandbox is up."}
+[200 0.371235s]
+## suresh
+{"verified":true,"policy_number":"POL-100101","holder_name":"Suresh Patil","policy_status":"active","valid_till":"2027-03-31","vehicle":"Hyundai i20, MH12 CD 7781","open_claims":[],"message":"Thank you, Suresh. Your policy is active. There is no open claim."}
+[200 0.178148s]
+## kavita
+{"verified":true,"policy_number":"POL-100102","holder_name":"Kavita Sharma","policy_status":"active","valid_till":"2027-06-30","vehicle":"Maruti Swift, MH12 AB 4521","open_claims":[{"claim_id":"CLM-5002","status":"surveyor_assigned"}],"message":"Thank you, Kavita. Your policy is active. I can see one open claim, C L M 5 0 0 2."}
+[200 0.175324s]
+## mohan
+{"verified":true,"policy_number":"POL-100105","holder_name":"Mohan Das","policy_status":"lapsed","valid_till":"2026-11-30","vehicle":"Maruti Alto, KA05 JK 9081","open_claims":[],"message":"Thank you, Mohan. Your policy lapsed on Monday, 30 November. There is no open claim."}
+[200 0.194437s]
+## wrongdob
+{"verified":false,"policy_number":"POL-100102","message":"The details do not match our record. Please say the date of birth again."}
+[200 0.189452s]
+## unknown
+{"error":"POLICY_NOT_FOUND","message":"I could not find policy P O L 9 9 9 9 9 9."}
+[404 0.157729s]
+## fivedigits
+{"error":"BAD_REQUEST","message":"The field 'policy_number' is not in the format POL-######.","field":"policy_number"}
+[422 0.204522s]
+## dmy
+{"error":"BAD_REQUEST","message":"The field 'dob' is not a date in YYYY-MM-DD format, for example 2026-12-17.","field":"dob"}
+[422 0.182861s]
+## missing
+{"error":"BAD_REQUEST","message":"The field 'dob' is missing.","field":"dob"}
+[422 0.156944s]
+## c5002
+{"claim_id":"CLM-5002","policy_number":"POL-100102","status":"surveyor_assigned","incident_date":"2026-12-12","last_update":"2026-12-21","next_step":"Surveyor visit on Thursday, 24 December between 10 AM and 1 PM.","documents_pending":["RC copy"],"message":"Your claim C L M 5 0 0 2 has a surveyor assigned. Surveyor visit on Thursday, 24 December between 10 AM and 1 PM. We still need: RC copy."}
+[200 0.193986s]
+## c5003
+{"claim_id":"CLM-5003","policy_number":"POL-100101","status":"settled","incident_date":"2026-10-02","last_update":"2026-10-20","next_step":"Nothing more is needed. The garage was paid.","documents_pending":[],"message":"Your claim C L M 5 0 0 3 is settled. Nothing more is needed. The garage was paid."}
+[200 0.154049s]
+## c9999
+{"error":"CLAIM_NOT_FOUND","message":"I could not find claim C L M 9 9 9 9."}
+[404 0.184003s]
+## valid
+{"registered":true,"claim_id":"CLM-5145","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-22","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 1 4 5. A surveyor will call you within 24 hours."}
+[200 0.169942s]
+## repeat
+{"registered":true,"claim_id":"CLM-5145","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-22","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 1 4 5. A surveyor will call you within 24 hours."}
+[200 0.213532s]
+## today
+{"registered":true,"claim_id":"CLM-5118","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-23","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 1 1 8. A surveyor will call you within 24 hours."}
+[200 0.187461s]
+## future
+{"error":"BAD_REQUEST","message":"The field 'incident_date' is in the future (sandbox today is 2026-12-23).","field":"incident_date"}
+[422 0.177342s]
+## old
+{"registered":true,"claim_id":"CLM-5803","policy_number":"POL-100101","status":"registered","incident_date":"2019-01-05","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 8 0 3. A surveyor will call you within 24 hours."}
+[200 0.196568s]
+## dent
+{"error":"BAD_REQUEST","message":"The field 'damage_type' is not one of: collision, theft, flood, fire, glass, other.","field":"damage_type"}
+[422 0.190729s]
+## lapsed
+{"error":"POLICY_LAPSED","message":"This policy lapsed on Monday, 30 November, so I cannot register a claim. A colleague can call you about renewal."}
+[409 0.171583s]
+## emptydesc
+{"error":"BAD_REQUEST","message":"The field 'description' is missing.","field":"description"}
+[422 0.163195s]
+## apostrophe
+{"registered":true,"claim_id":"CLM-5707","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-22","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 7 0 7. A surveyor will call you within 24 hours."}
+[200 0.172567s]
+## quote
+{"registered":true,"claim_id":"CLM-5201","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-22","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 2 0 1. A surveyor will call you within 24 hours."}
+[200 0.176922s]
+## hindi
+{"registered":true,"claim_id":"CLM-5194","policy_number":"POL-100101","status":"registered","incident_date":"2026-12-22","damage_type":"collision","next_step":"A surveyor will call within 24 hours.","message":"I have registered your claim. Your claim number is C L M 5 1 9 4. A surveyor will call you within 24 hours."}
+[200 0.177198s]
+## wrongkey
+{"error":"UNAUTHORIZED","message":"Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>."}
+[401]
+## softerr
+{"error":"CLAIM_NOT_FOUND","message":"I could not find claim C L M 9 9 9 9.","status":404}
+[200]
+## timing /insurance/policies?policy_number=POL-100102&dob=1987-09-03
+0.157070 0.157648 0.176172 0.178606 0.198678 0.191914 0.182269 0.225767 0.208685 0.193383 
+## timing /insurance/claims?claim_id=CLM-5002
+0.183448 0.165238 0.156417 0.168650 0.185114 0.166939 0.195139 0.160351 0.161959 0.155153 
+## timing POST
+0.156002 0.178304 0.171833 0.164150 0.171047 0.197065 0.168068 0.223236 0.183339 0.183763 

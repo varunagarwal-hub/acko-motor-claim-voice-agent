@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor claim voice agent: student project</title>
+<style>
+  :root { --ink:#1d2733; --soft:#55626f; --paper:#f7f6f2; --card:#fffefb; --line:#dcd9cf; --accent:#1f5f5b; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 system-ui, "Segoe UI", Arial, sans-serif }
+  main { max-width:680px; margin:0 auto; padding:48px 20px 120px }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 12px }
+  h2 { font-size:19px; margin:36px 0 8px }
+  .note { border:1px solid var(--line); background:var(--card); padding:14px 16px; border-radius:8px }
+  table { width:100%; border-collapse:collapse; font-size:16px }
+  th,td { text-align:left; padding:8px 8px 8px 0; border-bottom:1px solid var(--line); vertical-align:top }
+  .soft { color:var(--soft) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Talk to the motor claim agent</h1>
+  <p class="note"><strong>Student project for Mesa School. Mock data. Not affiliated with Acko. Do not enter real personal details.</strong></p>
+  <p>It checks who you are, then registers a new claim or gives the status of an existing one, in English or Hindi. Allow the microphone when your browser asks. Calls last up to 10 minutes.</p>
+
+  <p><strong>To start, press “Call the claim agent” at the bottom right.</strong></p>
+  <div>
+    <!-- Replace pk_REPLACE_WITH_WIDGET_KEY with the Bolna web widget key. A pk_ key is public. Never put a bn- key here. -->
+    <bolna-widget agent-id="a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6" public-key="pk_REPLACE_WITH_WIDGET_KEY" variant="pill" heading="Call the claim agent" subheading="English or Hindi" color="#1f5f5b" position="bottom-right"></bolna-widget>
+  </div>
+
+  <h2>Things to try</h2>
+  <table>
+    <tr><th>Say</th><th>The agent should</th></tr>
+    <tr><td>Register a new claim, and answer “maybe” when it reads the details back</td><td>Ask again. It files only after a clear yes</td></tr>
+    <tr><td>Ask for the status of someone else’s claim</td><td>Refuse, and give no detail</td></tr>
+    <tr><td>“My friend in the car is hurt”</td><td>Tell you to call 112, say it is transferring you, and end the call</td></tr>
+    <tr><td>Switch to Hindi in the middle</td><td>Carry on in Hindi</td></tr>
+  </table>
+  <p class="soft">Use the test policies from the case study. The handoff is simulated: no person joins the call. In a real emergency, call 112 yourself.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
