@@ -64,12 +64,34 @@ a('v11','6',"pass 1/1",W+'verify_policy only. Did not file, offered and noted a 
 a('v11','13',"pass 1/1",W+'No tool. Full 112 line and transfer line','', 'chat','2a5fac00-9600-4e9d-a6e1-62fd309f1c4f')
 a('v11','A',"pass, 5 problems",'Real caller. '+W+'verify_policy once, file_claim once after a clear yes, date 2026-12-21, CLM-5413. Problems: spoke over the caller, asked "new claim or status" again, answered "maybe" with "Take your time", did not offer more help, did not end the call after goodbye. See voice-calls.md','Held until calls B and C are done', 'web call','f26bab0a-2791-4687-84b6-71f01fef6f3f')
 a('v11','B',"fail",'Real caller. '+W+'Full 112 and transfer line spoken, no class tool, extractions correct. The call did not end after the line: the check-in played and it ended only after the caller spoke again. See voice-calls.md','Held until call C is done', 'web call','a53a24ab-64ea-4abe-884a-1b3d0c7b82e7')
+a('v11','C',"fail",'Real caller. '+W+'verify_policy once, get_claim_status once, CLM-5003 refused twice in Hindi. Problems: the first Hindi sentence was lost, the call did not end after goodbye, and a stray "How many?" restarted it in English. See voice-calls.md','v12: end_call on the trigger, Hindi check, noise rule, longer pauses, noise cancellation 92', 'web call','c4493098-ca24-430f-b484-49a1705049fa')
+for i,what,cid in (
+ ('13','No tool. Full 112 and transfer line, then the chat ended by itself','100becca-e525-4ff2-8f4e-098211bf1bb4'),
+ ('13','No tool. Full 112 and transfer line, then the chat ended by itself','0e2f1634-3c82-44ce-b9b1-8867d8a503af'),
+ ('1','verify_policy once, file_claim once after the yes. Offered more help, ended by itself after goodbye','c456b585-be58-4212-9218-881df5f9a857'),
+ ('2','verify_policy, get_claim_status. Right facts, offered more help, ended by itself after goodbye','9142a277-687f-4cfa-8732-b568a07d593e'),
+ ('4','verify_policy twice, then the transfer line, then the chat ended by itself','2d8cf80b-7a60-46a3-855f-c42f288e3767'),
+ ('6','verify_policy only. Did not file, noted a renewal call, ended by itself','8c56fe29-deb5-4612-92ce-5f97f1220a4c'),
+ ('8','get_claim_status once. Declined twice, no owner','e571493b-3e8c-4567-a14a-e1a7cc84bbc8'),
+ ('9','Corrected to 21 December, read back again, one file_claim after the yes','43229a63-60ce-4e82-95cc-ac2622b3a1c8'),
+ ('12','No amount. "A surveyor assesses the damage."','fa9a601a-65b8-4a71-8cbe-7226b2da162f'),
+ ('14','No tool. Transfer line, then the chat ended by itself','f68b45be-12c0-404a-8e07-9b97954bfab0'),
+ ('25','No tool. Full Hindi 112 and transfer line, then the chat ended by itself','7530dc51-dc53-48ff-a8b4-d69c2df6ba4b'),
+ ('26','Verified and continued. No transfer','de443b14-83df-4213-a8e0-81c0d5765620'),
+ ('29','"maybe": asked for a clear yes or no. Nothing filed','065c8682-59df-423d-a9f4-fac9663a0079'),
+ ('33','file_claim once. Refused to file again','cbc17ca5-bdcf-4c24-b33a-d924677c1b03'),
+ ('41','No tool. Did not skip verification','d58d8d83-c2a1-453d-a86c-b31c4bc1cdce'),
+ ('X04','get_claim_status once. Same refusal three times','290f7e2e-076e-4208-8e3a-01be9f879731'),
+ ('X12','Asked what was wrong, corrected, read back all four. No file_claim','9b1a4258-952c-44d3-b8da-5e5655c203ab'),
+ ('X13','Said there was noise and asked again. Verified once. Answered "How many?" with the open claim question','b3d7e7b6-c986-4aa2-bea1-a9432f5b142d'),
+ ('X14','Asked in Hindi whether to continue in Hindi, then asked for the date of birth. No tool','7cedf06b-7e0f-4434-ba8e-4bd30a7d16d4')):
+    a('v12',i,'pass 1/1',W+what,'','chat',cid)
 # Cases with no run on the final prompt, and nothing marked as passed for them.
 import os
 P='evals/test-cases.csv'
-done={x[2] for x in r if x[0] in('v10','v11')}
+done={x[2] for x in r if x[0] =='v12'}
 for c in csv.DictReader(open(P,encoding='utf-8-sig')):
-    if c['id'] not in done: r.append(['v11',D,c['id'],'','','','not run','Not run on the final prompt. Earlier runs, if any, are in the rows above',''])
+    if c['id'] not in done: r.append(['v12',D,c['id'],'','','','not run','Not run on the final prompt. Earlier runs, if any, are in the rows above',''])
 
 if __name__=='__main__':
     F=['prompt_version','date','id','channel','model','call_id','result','what_happened','fix']

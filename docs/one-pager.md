@@ -3,27 +3,30 @@
 Student project, mock data, not affiliated with Acko. Date: 23 December 2026.
 
 ## Tests
-- By chat: 15 of 15 chosen cases passed once each. Six ran on the final prompt (version 11), nine on version 10, which differs only in one example date. Everything else was not run on the final version. All runs, with failures, are in `evals/test-log.csv`.
-- Voice on the final version: TODO: measure (3 calls).
+- By chat: 18 of 18 chosen chat cases passed on the final prompt (version 12), one run each. The other 50 cases were not run on this version. All runs, with failures, are in `evals/test-log.csv`.
+- By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12 and checked in chat. Voice on version 12: TODO: measure.
 
 ## Latency
 | Measure | Value | Source |
 |---|---|---|
-| Caller stops to agent starts, median | 0.81 s | 9 turns, 5 web calls, versions 5 and 6, recorded test audio |
-| Same, worst | 1.48 s | Same calls |
-| Final version, real speech | TODO: measure | |
+| Reply time, median | 0.79 s | 16 turns without a tool, 3 live calls, version 11 |
+| Reply time, worst | 1.96 s | Same calls. Hindi heard by the English recogniser |
+| Version 12, voice | TODO: measure | The pause before replying is now 0.2 s longer |
 | verify_policy, median and worst | 0.19 s and 0.23 s | 10 direct API calls |
 | get_claim_status, median and worst | 0.17 s and 0.20 s | 10 direct API calls |
 | file_claim, median and worst | 0.18 s and 0.22 s | 10 direct API calls |
 
-Nine turns is a small sample. The target was 20.
+Reply time runs from the final transcript of the caller to the first audio. It leaves out the pause Bolna waits to be sure the caller has finished (0.4 s on version 11). 16 turns is a small sample. The target was 20.
 
 ## Cost
 | Call | Length | Real Bolna cost |
 |---|---|---|
 | New claim with a correction (7c2c2192) | 2 min 19 s | $0.138 |
 | Claim status, wrong claim refused (7860440b) | 1 min 39 s | $0.110 |
-| Text chat | | $0.003 to $0.011 |
+| Live call A, new claim (f26bab0a) | 2 min 22 s | $0.138 |
+| Live call B, injury (a53a24ab) | 51 s | $0.055 |
+| Live call C, English to Hindi (c4493098) | 1 min 49 s | $0.110 |
+| Text chat | | $0.003 to $0.015 |
 
 Bolna's listed standard rate is $0.06 (₹5.52) a minute, billed in started pulses: https://www.bolna.ai/pricing
 

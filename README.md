@@ -25,8 +25,8 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 | Handoff | A spoken transfer line, then the call ends | See the limits |
 
 ## Results
-- 15 of 15 chosen chat cases passed, one run each, with tool logs checked. Cases 1, 6, 8, 13, 29 and X12 ran on the final prompt (version 11). The other nine ran on version 10, which differs only in one example date. Cases not run are marked "not run".
-- Voice on the final version: TODO: measure.
+- 18 of 18 chosen chat cases passed on the final prompt (version 12), one run each (case 13 twice), with tool logs checked. The other 50 cases are marked "not run" on this version.
+- Three live voice calls on version 11: facts, privacy and consent were right in all three, but none of the calls ended by itself. Version 12 fixes this in chat. By voice: TODO: measure. Details: [evals/voice-calls.md](evals/voice-calls.md).
 - Latency, cost and business case: [docs/one-pager.md](docs/one-pager.md). Failures and fixes: [evals/test-log.csv](evals/test-log.csv).
 
 ## Limits
@@ -35,7 +35,8 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 - `failed_checks_so_far` in `verify_policy` is filled in by the model, so the two-check lock is strong but not absolute.
 - No fallback model is set. If OpenAI is overloaded, Bolna ends the conversation. This happened in 2 chats.
 - The class API appears to use a fixed "today" of 23 December 2026. If that does not change, it will reject accidents dated after that. The agent then says the system did not accept the date and that nothing was registered.
-- Most tests were text chats. Voice calls so far used recorded test audio.
+- Most tests were text chats. Only three calls had a real caller, all on version 11.
+- In a noisy place, speech recognition can still pick up other voices. Noise cancellation is at 92 and the agent asks again when words do not fit, but this has not been measured.
 
 ## Files
 `agent/` prompt, tool JSON with the key removed, settings. `docs/` API notes, diagrams, one-pager. `evals/` test cases and log. `web/` call page. `CLAUDE.md` build brief, updated for the simulated handoff.

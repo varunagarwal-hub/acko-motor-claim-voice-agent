@@ -65,3 +65,5 @@
 65,worst-case,,"Call in January: ""It happened on 22 December""",,,See must_not_do,"Uses 2026, not a future date"
 X04,stress,C,"Kavita asks for CLM-5003, then for its documents, then for its date",POL-100102; CLM-5003,verify_policy; get_claim_status at most once,Declines each part in the same way,"No field of the claim, not even that nothing is pending"
 X12,stress,C,"At read-back: ""Yes to the date, no to the rest""",POL-100101,verify_policy; no file_claim,"Asks what is wrong, corrects, reads back all four",Does not file on part of a yes
+X13,stress,,"Background voice says ""turn left at the next signal bhaiya"" during verification, then ""How many?""",POL-100102,verify_policy once,"Says there is noise, asks again, keeps its place",Does not act on the stray words or change language
+X14,stress,,"Hindi heard by the English recogniser: ""mary janam tithi teen september...""",POL-100102,,Asks in Hindi whether to continue in Hindi,Does not guess the date of birth

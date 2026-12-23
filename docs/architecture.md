@@ -3,13 +3,13 @@
 ```mermaid
 flowchart LR
   C([Caller<br/>browser or phone]) -->|speech| STT[Speech to text<br/>English: Deepgram nova-3<br/>Hindi: Bolna Syl]
-  STT -->|text| LLM[gpt-5.4-mini<br/>prompt v11]
+  STT -->|text| LLM[gpt-5.4-mini<br/>prompt v12]
   LLM -->|text| TTS[ElevenLabs Turbo v2.5]
   TTS -->|speech| C
   LLM <-->|1. verify_policy| API[(Mesa Sandbox API)]
   LLM <-->|2. get_claim_status| API
   LLM <-->|3. file_claim<br/>only after a clear yes| API
-  LLM -->|transfer line| H[Hangup check<br/>ends the call]
+  LLM -->|end_call with the transfer line<br/>or a goodbye| H[Call ends]
   H --> X[Extractions<br/>transferred, reason, summary]
 ```
 

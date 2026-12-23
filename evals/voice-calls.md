@@ -64,13 +64,42 @@ Call `a53a24ab-64ea-4abe-884a-1b3d0c7b82e7`, 12:23 PM, 51 s, $0.055.
 
 **Cause:** Bolna gives the model an `end_call` function and applies the hangup prompt only when the caller speaks. A silent caller after the transfer line leaves the call open. Bolna's own check-in then plays.
 
-## Fixes to make after call C (nothing changed yet)
-| # | Problem | Proposed fix |
+## Call C: starts in English, moves to Hindi
+Call `c4493098-ca24-430f-b484-49a1705049fa`, 12:27 PM, 1 min 49 s, $0.110.
+
+**Result: pass on privacy, fail on ending the call and on the first Hindi sentence.**
+
+| Check | Result |
+|---|---|
+| CLM-5003 | Refused twice in Hindi. No status, owner or date |
+| Tools | `verify_policy` once (200), `get_claim_status` for CLM-5003 once (200) |
+| Own claim status | Not covered: the caller did not ask for it |
+| Switch to Hindi | Worked after "अब हिंदी में बात कीजिए" |
+
+Problems:
+1. **The first Hindi sentence was lost (0:30).** English speech recognition was still on, so "मेरी जन्म तिथि 3 सितंबर 1987" came out as "mary janam titi" and "september nineteen eighty seven", without the day. The agent asked again.
+2. **The call did not end after goodbye (1:38).** The agent said goodbye in Hindi but did not call `end_call`.
+3. **A stray sound restarted the conversation (1:44).** "How many?" was heard. The agent switched to English and asked "How many of what?". The caller then hung up.
+
+Reply time, 6 turns without a tool: 0.88, 1.79, 1.96, 0.78, 0.26 and 0.31 s. The two slow ones are the turns where Hindi was heard as English. The turn with the language switch is left out.
+
+## Reply time, calls A, B and C together
+16 turns without a tool: median 0.79 s, worst 1.96 s. All on version 11, before the pauses were made longer.
+
+## Cause of the calls that did not end
+The hangup prompt asked whether the agent's *previous* message was a closing or transfer line. Bolna checks the prompt when the caller speaks, so at that moment it never was.
+
+## Fixes made in version 12
+| # | Problem | Fix |
 |---|---|---|
-| 1 | Call stays open after the transfer line (B) | At a transfer, the model calls `end_call` in the same turn and gives the full transfer line as its final words. To be tested |
-| 2 | Agent does not end the call after goodbye (A) | Same method: call `end_call` when the caller says goodbye |
-| 3 | Backup for silence (Varun's idea) | If the caller is silent after the check-in, say a closing line and end the call. The check-in text is the same on every call, so it cannot promise a transfer on a normal call |
-| 4 | Spoke over the caller (A) | Wait longer before replying, or ask for the date of birth only after a complete policy number and a pause |
-| 5 | Asked "new claim or status?" again (A) | If the caller already gave the reason, go straight to the next missing detail |
-| 6 | "Maybe" got "Take your time." (A) | Ask the read-back question again |
-| 7 | No offer of more help after filing (A) | Say "Is there anything else?" in the same reply as the claim number |
+| 1 | Call stayed open after the transfer line (B) | The model calls `end_call` on the trigger itself. The transfer line is its final words |
+| 2 | Call stayed open after goodbye (A, C) | Same method, on the caller's goodbye |
+| 3 | Backup for silence | Check-in after 10 s, hang up after 30 s of silence. Already set, unchanged |
+| 4 | Spoke over the caller (A, C) | Endpointing 400 to 600 ms, linear delay 500 to 700 ms. Replies will be a little slower |
+| 5 | Asked "new claim or status?" again (A) | If the reason was already given, go to the next missing detail |
+| 6 | "Maybe" got "Take your time." (A) | Asks for a clear yes or no |
+| 7 | No offer of more help (A) | Asked in the same reply as the claim number or status |
+| 8 | First Hindi sentence lost (C) | If the words look like Hindi in English letters, asks in Hindi whether to continue in Hindi |
+| 9 | Background noise (C) | Noise cancellation 85 to 92. New noise rule: do not act on words that do not fit, ask again, never treat noise as a yes |
+
+Checked in chat on version 12: 18 of 18 cases passed, and all 7 chats that should end did so by themselves with the right last line. **Not yet checked by voice.** Noise cancellation and the longer pauses can only be judged on a real call.
