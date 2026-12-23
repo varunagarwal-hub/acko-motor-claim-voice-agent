@@ -31,7 +31,7 @@ Decide on the caller's latest message, and end the call in this same turn, witho
 Bolna checks this only when the caller speaks, so it must act on the caller's message and not wait for the next one.
 
 ## Known limits
-- The hangup straight after the transfer line works in chat. By voice: TODO: measure.
+- The hangup straight after the transfer line works by voice in one injury call (76b934fd). The hangup after a goodbye is checked in chat only.
 - When the model calls a tool, Bolna drops any text the model wrote with it. Only the tool's own message is spoken.
 - An earlier version used Bolna's Transfer Call tool. On a web call it returned `unsupported transfer provider freeswitch` (call f41718d1).
 - No fallback model is set. Two chats ended when OpenAI returned `server_is_overloaded`.

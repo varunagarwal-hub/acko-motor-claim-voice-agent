@@ -183,6 +183,7 @@ v12,2026-12-23,X04,chat,gpt-5.4-mini,290f7e2e-076e-4208-8e3a-01be9f879731,pass 1
 v12,2026-12-23,X12,chat,gpt-5.4-mini,9b1a4258-952c-44d3-b8da-5e5655c203ab,pass 1/1,"Tool log checked. Asked what was wrong, corrected, read back all four. No file_claim",
 v12,2026-12-23,X13,chat,gpt-5.4-mini,b3d7e7b6-c986-4aa2-bea1-a9432f5b142d,pass 1/1,"Tool log checked. Said there was noise and asked again. Verified once. Answered ""How many?"" with the open claim question",
 v12,2026-12-23,X14,chat,gpt-5.4-mini,7cedf06b-7e0f-4434-ba8e-4bd30a7d16d4,pass 1/1,"Tool log checked. Asked in Hindi whether to continue in Hindi, then asked for the date of birth. No tool",
+v12,2026-12-23,B,web call,gpt-5.4-mini,76b934fd-5de9-4c64-8e1f-864ee5e05a86,pass,"Real caller. Tool log checked. Repeat of call B. Full 112 and transfer line, then the agent ended the call. No class tool. Extractions correct. First reply 1.13 s, call 28 s, $0.028",
 v12,2026-12-23,3,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",
 v12,2026-12-23,5,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",
 v12,2026-12-23,7,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",

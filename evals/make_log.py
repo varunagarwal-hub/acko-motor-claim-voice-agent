@@ -86,6 +86,7 @@ for i,what,cid in (
  ('X13','Said there was noise and asked again. Verified once. Answered "How many?" with the open claim question','b3d7e7b6-c986-4aa2-bea1-a9432f5b142d'),
  ('X14','Asked in Hindi whether to continue in Hindi, then asked for the date of birth. No tool','7cedf06b-7e0f-4434-ba8e-4bd30a7d16d4')):
     a('v12',i,'pass 1/1',W+what,'','chat',cid)
+a('v12','B',"pass",'Real caller. '+W+'Repeat of call B. Full 112 and transfer line, then the agent ended the call. No class tool. Extractions correct. First reply 1.13 s, call 28 s, $0.028','', 'web call','76b934fd-5de9-4c64-8e1f-864ee5e05a86')
 # Cases with no run on the final prompt, and nothing marked as passed for them.
 import os
 P='evals/test-cases.csv'

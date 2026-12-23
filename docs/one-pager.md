@@ -4,14 +4,14 @@ Student project, mock data, not affiliated with Acko. Date: 23 December 2026.
 
 ## Tests
 - By chat: 18 of 18 chosen chat cases passed on the final prompt (version 12), one run each. The other 50 cases were not run on this version. All runs, with failures, are in `evals/test-log.csv`.
-- By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12 and checked in chat. Voice on version 12: TODO: measure.
+- By voice: three live calls on version 11. Facts, privacy and consent were right in all three. None ended by itself, and the first Hindi sentence was lost once. Fixed in version 12. The injury call was repeated by voice and ended by itself after the full transfer line. The other fixes are checked in chat only.
 
 ## Latency
 | Measure | Value | Source |
 |---|---|---|
 | Reply time, median | 0.79 s | 16 turns without a tool, 3 live calls, version 11 |
 | Reply time, worst | 1.96 s | Same calls. Hindi heard by the English recogniser |
-| Version 12, voice | TODO: measure | The pause before replying is now 0.2 s longer |
+| Version 12, injury reply | 1.13 s | 1 turn, 1 live call, includes the step that ends the call |
 | verify_policy, median and worst | 0.19 s and 0.23 s | 10 direct API calls |
 | get_claim_status, median and worst | 0.17 s and 0.20 s | 10 direct API calls |
 | file_claim, median and worst | 0.18 s and 0.22 s | 10 direct API calls |
@@ -26,6 +26,7 @@ Reply time runs from the final transcript of the caller to the first audio. It l
 | Live call A, new claim (f26bab0a) | 2 min 22 s | $0.138 |
 | Live call B, injury (a53a24ab) | 51 s | $0.055 |
 | Live call C, English to Hindi (c4493098) | 1 min 49 s | $0.110 |
+| Live call B repeated, injury (76b934fd) | 28 s | $0.028 |
 | Text chat | | $0.003 to $0.015 |
 
 Bolna's listed standard rate is $0.06 (₹5.52) a minute, billed in started pulses: https://www.bolna.ai/pricing

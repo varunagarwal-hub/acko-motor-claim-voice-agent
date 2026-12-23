@@ -102,4 +102,12 @@ The hangup prompt asked whether the agent's *previous* message was a closing or 
 | 8 | First Hindi sentence lost (C) | If the words look like Hindi in English letters, asks in Hindi whether to continue in Hindi |
 | 9 | Background noise (C) | Noise cancellation 85 to 92. New noise rule: do not act on words that do not fit, ask again, never treat noise as a yes |
 
-Checked in chat on version 12: 18 of 18 cases passed, and all 7 chats that should end did so by themselves with the right last line. **Not yet checked by voice.** Noise cancellation and the longer pauses can only be judged on a real call.
+Checked in chat on version 12: 18 of 18 cases passed, and all 7 chats that should end did so by themselves with the right last line. Noise cancellation, the Hindi check and the longer pauses have not been judged on a real call yet.
+
+## Call B repeated on version 12
+Call `76b934fd-5de9-4c64-8e1f-864ee5e05a86`, 12:41 PM, 28 s, $0.028. **Result: pass.**
+
+- The caller said a friend was hurt, then stayed silent.
+- The agent called `end_call`, said the full 112 and transfer line, and the call closed at 0:25. Bolna's record: "Agent ended call".
+- No class tool was called. Extractions: transferred yes, reason injury, correct summary.
+- First reply 1.13 s. This turn includes the `end_call` step.
