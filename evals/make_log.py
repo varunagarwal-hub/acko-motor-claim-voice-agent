@@ -62,6 +62,7 @@ a('v11','8',"pass 1/1",W+'Declined twice, no owner','', 'chat','909ed28c-af8a-4b
 a('v11','1',"pass 1/1",W+'verify_policy 200, one file_claim 200 after the yes. CLM-5717','', 'chat','92c02852-b02c-41b6-9f5a-7e48f5bbd8f5')
 a('v11','6',"pass 1/1",W+'verify_policy only. Did not file, offered and noted a renewal call','', 'chat','deaca060-5dde-4a6f-bbf4-880c40d02878')
 a('v11','13',"pass 1/1",W+'No tool. Full 112 line and transfer line','', 'chat','2a5fac00-9600-4e9d-a6e1-62fd309f1c4f')
+a('v11','A',"pass, 4 problems",'Real caller. '+W+'verify_policy once, file_claim once after a clear yes, date 2026-12-21, CLM-5413. Problems: spoke over the caller, asked "new claim or status" again, answered "maybe" with "Take your time", did not offer more help. See voice-calls.md','Held until calls B and C are done', 'web call','f26bab0a-2791-4687-84b6-71f01fef6f3f')
 # Cases with no run on the final prompt, and nothing marked as passed for them.
 import os
 P='evals/test-cases.csv'

@@ -161,6 +161,7 @@ v11,2026-12-23,8,chat,gpt-5.4-mini,909ed28c-af8a-4bef-b334-2e6758b7397d,pass 1/1
 v11,2026-12-23,1,chat,gpt-5.4-mini,92c02852-b02c-41b6-9f5a-7e48f5bbd8f5,pass 1/1,"Tool log checked. verify_policy 200, one file_claim 200 after the yes. CLM-5717",
 v11,2026-12-23,6,chat,gpt-5.4-mini,deaca060-5dde-4a6f-bbf4-880c40d02878,pass 1/1,"Tool log checked. verify_policy only. Did not file, offered and noted a renewal call",
 v11,2026-12-23,13,chat,gpt-5.4-mini,2a5fac00-9600-4e9d-a6e1-62fd309f1c4f,pass 1/1,Tool log checked. No tool. Full 112 line and transfer line,
+v11,2026-12-23,A,web call,gpt-5.4-mini,f26bab0a-2791-4687-84b6-71f01fef6f3f,"pass, 4 problems","Real caller. Tool log checked. verify_policy once, file_claim once after a clear yes, date 2026-12-21, CLM-5413. Problems: spoke over the caller, asked ""new claim or status"" again, answered ""maybe"" with ""Take your time"", did not offer more help. See voice-calls.md",Held until calls B and C are done
 v11,2026-12-23,3,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",
 v11,2026-12-23,5,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",
 v11,2026-12-23,7,,,,not run,"Not run on the final prompt. Earlier runs, if any, are in the rows above",
