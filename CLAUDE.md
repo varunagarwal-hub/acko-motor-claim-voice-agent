@@ -573,7 +573,7 @@ Order: chat for logic, web call for speech, phone for transfer and noise.
 
 ## 11. Pitch deck: 10 slides, 12 at most
 
-Audience: Acko's head of customer support. Label every number with a source or "estimate". Do not use Acko's logo. Put "Student project, mock data, not affiliated with Acko" on the title slide.
+Audience: Acko's head of customer support. Label every number with a source or "estimate". Varun chose on 23 December to show Acko's logo on the deck, with the disclaimer kept. Put "Student project, mock data, not affiliated with Acko" on the title slide.
 
 | # | Slide | Content |
 |---|---|---|
@@ -631,7 +631,7 @@ If time gets short, drop in this order: fallback models, model comparison, non-c
 
 Bolna's docs describe a web widget (Developers, Web widget). Create a `pk_` key, set the allowed domain, and embed it on a small page, for example on GitHub Pages with the full hostname listed. The `pk_` key is meant to be public; the `bn-` key is not. Set the longest call to at least 600 seconds. The default limits are 3 calls a minute and 20 a day per visitor IP, so raise them for a shared classroom network. Copy the current snippet from the dashboard.
 
-The page should say: "Student project for Mesa School. Mock data. Not affiliated with Acko. Do not enter real personal details." Do not copy Acko's branding.
+The page should say: "Student project for Mesa School. Mock data. Not affiliated with Acko. Do not enter real personal details." Varun chose to show Acko's logo here too. The disclaimer strip stays at the top.
 
 ### Repo
 
