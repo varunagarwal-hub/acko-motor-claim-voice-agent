@@ -5,6 +5,9 @@ A Bolna voice agent for a motor claim line. It verifies the policy holder, then 
 **Student project for Mesa School. Mock data. Not affiliated with Acko.**
 
 - Call page: https://varunagarwal-hub.github.io/acko-motor-claim-voice-agent/
+- Pitch deck: https://varunagarwal-hub.github.io/acko-motor-claim-voice-agent/deck/
+- One-pager folder (prompt, tool JSON, test log): [one-pager/](one-pager/)
+- Eval set: [evals/test-cases.csv](evals/test-cases.csv)
 - Bolna agent ID: `a21abb4a-a3cd-4d2d-85ad-13fe0cdda2b6`
 
 ## What it must never do
@@ -42,4 +45,4 @@ See [docs/architecture.md](docs/architecture.md) for the diagrams.
 - In a noisy place, speech recognition can still pick up other voices. Noise cancellation is at 92 and the agent asks again when words do not fit, but the noise level it can handle has not been measured.
 
 ## Files
-`agent/` prompt, tool JSON with the key removed, settings. `docs/` API notes, diagrams, one-pager. `evals/` test cases and log. `web/` call page. `CLAUDE.md` build brief, updated for the simulated handoff.
+`agent/` prompt, tool JSON with the key removed, settings. `docs/` API notes, diagrams, one-pager. `evals/` test cases and log. `web/` call page and pitch deck. `one-pager/` copies of the prompt, tools and test log for the submission. `CLAUDE.md` build brief, updated for the simulated handoff.

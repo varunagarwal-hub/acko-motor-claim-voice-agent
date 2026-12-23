@@ -5,3 +5,5 @@
 *.wav
 *.mp3
 exports/
+.claude/
+.vercel
